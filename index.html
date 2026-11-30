@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibhor Singh — Portrait Artist · @vibhor_creats</title>
+<meta name="description" content="Hand-drawn graphite sketches and portraits by Vibhor Singh. Commissions open — order from your photos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5efe1'/%3E%3Cpath d='M16 48l4-12 22-22 8 8-22 22z' fill='none' stroke='%23272117' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VIBHOR SINGH — ARTIST PORTFOLIO & COMMISSION PAGE
+   One file. No build. Just open index.html.
+   Everything you should edit is marked "EDIT ME".
+============================================================ */
+
+:root{
+  --paper:#f5efe1;
+  --paper-2:#ece2cd;
+  --card:#fcf9f0;
+  --ink:#272117;
+  --ink-soft:#6e6353;
+  --line:rgba(39,33,23,.16);
+  --line-strong:rgba(39,33,23,.45);
+  --accent:#b8451a;          /* burnt-sienna pencil */
+  --accent-deep:#8e330f;
+  --tape:rgba(226,197,128,.55);
+  --r-wob1:255px 18px 225px 18px/18px 225px 18px 255px;
+  --r-wob2:18px 225px 18px 255px/255px 18px 225px 18px;
+  --r-wob3:125px 14px 155px 18px/15px 145px 12px 165px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  font-family:"Karla",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:1.02rem;
+  line-height:1.6;
+  overflow-x:clip;
+}
+/* faint graphite grain over everything */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+::selection{background:var(--accent);color:var(--paper)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px dashed var(--accent);outline-offset:3px}
+
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
+.i{flex:none;display:block}
+.hide{display:none!important}
+
+/* ---------- type helpers ---------- */
+h1,h2,h3{font-family:"Fraunces",serif;font-optical-sizing:auto;line-height:1.08;letter-spacing:-.01em}
+.kicker{font-family:"Caveat",cursive;font-size:1.4rem;font-weight:600;color:var(--accent);display:inline-block;transform:rotate(-1.2deg)}
+.hand{font-family:"Caveat",cursive;font-size:1.25rem;font-weight:600;color:var(--accent)}
+.lede{color:var(--ink-soft);max-width:58ch;margin-top:.9rem}
+
+/* hand-drawn underline that draws itself in */
+.u-squig{position:relative;display:inline-block}
+.u-squig svg{position:absolute;left:-2%;right:-2%;bottom:-.28em;width:104%;height:.42em;overflow:visible}
+.u-squig path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.reveal.in .u-squig path{animation:draw .7s .35s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-weight:700;font-size:.95rem;letter-spacing:.01em;
+  padding:.85rem 1.5rem;border:1.6px solid var(--ink);
+  background:var(--card);color:var(--ink);cursor:pointer;
+  border-radius:var(--r-wob2);text-decoration:none;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,opacity .2s ease;
+}
+.btn:hover{transform:rotate(-1.2deg) translateY(-2px);box-shadow:3px 4px 0 var(--ink)}
+.btn:active{transform:translateY(1px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{box-shadow:3px 4px 0 var(--accent)}
+.btn-sm{padding:.5rem 1rem;font-size:.85rem}
+.icon-btn{
+  width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;
+  border:1.6px solid var(--ink);border-radius:var(--r-wob3);background:var(--card);
+  transition:transform .2s ease,color .2s ease;
+}
+.icon-btn:hover{transform:rotate(-6deg);color:var(--accent)}
+.linkish{background:none;border:none;font-family:"Caveat",cursive;font-size:1.2rem;font-weight:600;color:var(--ink-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkish:hover{color:var(--accent)}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.9,.3,1.1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================ HEADER ============================ */
+header{position:sticky;top:0;z-index:80;background:rgba(245,239,225,.93);backdrop-filter:blur(7px);border-bottom:1.6px solid var(--ink);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 18px rgba(39,33,23,.12)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:"Fraunces",serif;font-weight:650;font-size:1.15rem}
+.logo .i{transform:rotate(-18deg)}
+.logo em{font-style:italic;color:var(--accent)}
+nav{display:flex;align-items:center;gap:1.4rem}
+nav > a{text-decoration:none;font-weight:600;font-size:.93rem;position:relative}
+nav > a:not(.btn):not(.icon-btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .25s ease}
+nav > a:not(.btn):not(.icon-btn):hover::after{width:100%}
+.menu-btn{display:none;background:none;border:1.6px solid var(--ink);border-radius:var(--r-wob3);width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+
+/* ============================ HERO ============================ */
+.hero{
+  background-image:
+    linear-gradient(90deg,transparent 62px,rgba(184,69,26,.22) 62px 64px,transparent 64px),
+    repeating-linear-gradient(180deg,transparent 0 42px,rgba(39,33,23,.045) 42px 43px);
+}
+.hero-inner{display:grid;grid-template-columns:1.12fr .88fr;gap:3.5rem;align-items:center;padding-block:4.6rem 5rem}
+.hero-kicker{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-weight:700;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.hero-kicker .handle-link{font-family:"Fraunces",serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:1rem;text-decoration-thickness:2px;text-underline-offset:3px}
+.hero-kicker .handle-link:hover{color:var(--accent)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,69,26,.45)}55%{box-shadow:0 0 0 8px rgba(184,69,26,0)}}
+.hero-title{font-size:clamp(3rem,7.2vw,5.6rem);font-weight:640;margin-top:.9rem}
+.circled{position:relative;display:inline-block;font-style:italic;cursor:pointer}
+.circled svg{position:absolute;inset:-16% -10%;width:120%;height:132%;overflow:visible;pointer-events:none}
+.circled path{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s .8s ease forwards}
+.hero-sub{margin-top:1.2rem;max-width:46ch;color:var(--ink-soft);font-size:1.12rem}
+.hero-sub strong{color:var(--ink)}
+.hero-cta{position:relative;display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.cta-note{position:absolute;top:-3rem;left:1.2rem;transform:rotate(-6deg);text-align:left;pointer-events:none}
+.cta-note svg path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s 1.3s ease forwards}
+.hero-meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1.5rem;font-size:.92rem;color:var(--ink-soft)}
+.hero-meta a{font-weight:700;color:var(--ink);text-underline-offset:3px}
+.hero-meta a:hover{color:var(--accent)}
+.dot{color:var(--accent)}
+.hero-meta strong{color:var(--accent-deep)}
+
+/* hero entrance */
+.h-anim{opacity:0;animation:heroIn .8s cubic-bezier(.22,.9,.3,1.05) forwards}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* the taped polaroid with your DP */
+.hero-art{position:relative;justify-self:center}
+.polaroid{
+  position:relative;width:min(340px,84vw);background:#fffef8;
+  padding:14px 14px 0;border:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(39,33,23,.16),0 2px 6px rgba(39,33,23,.08);
+  transform:rotate(3.5deg);transition:transform .35s ease;
+  animation:polaroidIn 1s .5s cubic-bezier(.22,.9,.3,1.1) both;
+}
+.polaroid:hover{transform:rotate(1deg) translateY(-4px)}
+@keyframes polaroidIn{from{opacity:0;transform:rotate(9deg) translateY(34px)}to{opacity:1;transform:rotate(3.5deg)}}
+.polaroid-photo{aspect-ratio:1/1.02;background:var(--paper-2);overflow:hidden;position:relative}
+.polaroid-photo img{width:100%;height:100%;object-fit:cover;animation:imgin .6s ease both}
+.polaroid figcaption{font-family:"Caveat",cursive;font-size:1.3rem;font-weight:600;text-align:center;padding:.75rem .4rem .85rem}
+.polaroid figcaption a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.tape{
+  position:absolute;width:98px;height:27px;background:var(--tape);
+  box-shadow:0 1px 3px rgba(39,33,23,.12);
+  clip-path:polygon(0 6%,4% 0,96% 3%,100% 10%,98% 92%,95% 100%,5% 97%,0 90%);
+}
+.polaroid .tape{top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.stamp{
+  position:absolute;bottom:-16px;right:-20px;transform:rotate(-8deg);
+  border:2px solid var(--accent);color:var(--accent);background:var(--paper);
+  font-weight:800;font-size:.7rem;letter-spacing:.15em;padding:.5em .85em;
+  border-radius:var(--r-wob3);z-index:2;
+}
+.art-note{position:absolute;top:-2.6rem;left:-6rem;transform:rotate(-5deg);text-align:right;pointer-events:none}
+.art-note svg{display:block;margin-left:auto;margin-top:.1rem}
+.art-note svg path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s 1.5s ease forwards}
+/* DP placeholder (shows until images/dp.jpg exists) */
+.dp-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;color:var(--ink-soft)}
+.dp-ph svg{color:var(--ink-soft)}
+.dp-ph .hand{color:var(--ink-soft)}
+.ph-file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;opacity:.65}
+
+/* ============================ MARQUEE ============================ */
+.marquee-wrap{overflow:hidden;padding:1.4rem 0 1rem}
+.marquee{background:var(--accent);transform:rotate(-1.2deg);width:106%;margin-left:-3%;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:scrollX 26s linear infinite;padding:.55rem 0}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.m-group{display:flex;align-items:center;gap:2.1rem;padding-right:2.1rem}
+.m-group span{font-family:"Caveat",cursive;font-size:1.4rem;font-weight:600;color:var(--paper);white-space:nowrap}
+.m-group .i{color:var(--paper);opacity:.8;transform:rotate(-20deg)}
+
+/* ============================ SECTIONS ============================ */
+section{padding-block:5.2rem}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:620;margin-top:.3rem}
+
+/* ============================ GALLERY ============================ */
+.masonry{columns:260px 3;column-gap:26px}
+.piece{
+  break-inside:avoid;margin-bottom:26px;position:relative;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:10px 10px 0;
+  box-shadow:0 8px 22px rgba(39,33,23,.09);
+  transform:rotate(var(--tilt,0deg)) translateY(28px);opacity:0;
+  transition:transform .55s cubic-bezier(.22,.9,.3,1.15),opacity .5s ease,box-shadow .3s ease;
+}
+.piece.in{transform:rotate(var(--tilt,0deg)) translateY(0);opacity:1}
+.piece.in:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 16px 34px rgba(39,33,23,.15)}
+.piece .tape{top:-13px;left:50%;transform:translateX(-50%) rotate(2deg);width:78px}
+.piece-media{position:relative;overflow:hidden;background:var(--paper-2);border-radius:3px}
+.piece-media img{width:100%;height:auto;animation:imgin .5s ease both}
+@keyframes imgin{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+.stamp-tag{
+  position:absolute;top:10px;left:10px;transform:rotate(-5deg);
+  border:1.5px solid var(--ink);background:rgba(252,249,240,.9);
+  font-weight:800;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.3em .6em;border-radius:3px;color:var(--ink);z-index:1;
+}
+.piece.soon{cursor:default}
+.piece.soon .stamp-tag{border-color:var(--accent);color:var(--accent)}
+.piece figcaption{padding:.7rem .35rem .85rem}
+.piece h3{font-size:1.12rem;font-weight:620}
+.piece figcaption p{font-size:.8rem;color:var(--ink-soft);margin-top:.1rem}
+/* artwork placeholder until the photo is uploaded */
+.ph{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;
+  color:var(--ink-soft);width:100%;
+  background-image:repeating-linear-gradient(45deg,rgba(39,33,23,.05) 0 2px,transparent 2px 10px);
+}
+.piece-media .ph{aspect-ratio:var(--ar,3/4)}
+.ph-t{font-family:"Caveat",cursive;font-size:1.25rem;font-weight:600}
+.gallery-hint{display:inline-block;margin-top:.4rem}
+
+/* ============================ ABOUT ============================ */
+.about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3.5rem;align-items:start}
+.about-copy p{margin-top:1.1rem;color:var(--ink-soft);max-width:56ch}
+.about-copy p strong{color:var(--ink)}
+.ledger{
+  position:relative;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:var(--r-wob1);padding:2rem 1.8rem 1.6rem;transform:rotate(.8deg);
+  box-shadow:6px 8px 0 rgba(39,33,23,.08);
+}
+.ledger .tape{top:-13px;left:44px;transform:rotate(-7deg)}
+.ledger-title{font-family:"Caveat",cursive;font-size:1.5rem;font-weight:600;color:var(--accent);margin-bottom:.6rem}
+.ledger-row{display:flex;align-items:baseline;gap:.7rem;padding:.6rem 0;border-bottom:1.5px dashed var(--line)}
+.ledger-row:last-of-type{border-bottom:none}
+.ledger-row dt{font-family:"Caveat",cursive;font-size:1.15rem;font-weight:600;color:var(--ink-soft);min-width:110px}
+.ledger-row dd{font-weight:700;font-size:.95rem}
+.ledger-row dd .hand{font-size:1.1rem}
+.ledger-sign{font-family:"Caveat",cursive;font-size:2.1rem;font-weight:700;color:var(--accent-deep);transform:rotate(-3deg);display:inline-block;margin-top:.9rem}
+
+/* ============================ PROCESS ============================ */
+.steps{position:relative;max-width:760px;padding-left:8px}
+.steps::before{content:"";position:absolute;left:36px;top:14px;bottom:24px;border-left:2px dashed var(--line-strong)}
+.step{position:relative;display:grid;grid-template-columns:60px 1fr;gap:1.5rem;margin-bottom:2.4rem}
+.step-num{
+  width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+  border:1.6px solid var(--ink);border-radius:var(--r-wob3);background:var(--card);
+  font-family:"Fraunces",serif;font-style:italic;font-weight:650;font-size:1.35rem;
+  transform:rotate(-2.5deg);transition:background .25s ease,color .25s ease,transform .25s ease;z-index:1;
+}
+.step:hover .step-num{background:var(--accent);color:var(--paper);transform:rotate(3deg)}
+.step:nth-child(even) .step-num{transform:rotate(2.5deg)}
+.step:nth-child(even):hover .step-num{transform:rotate(-3deg)}
+.step h3{font-size:1.3rem;font-weight:620}
+.step p{color:var(--ink-soft);margin-top:.3rem;max-width:52ch}
+.step .hand{display:inline-block;margin-top:.45rem;transform:rotate(-2deg)}
+
+/* ============================ ORDER ============================ */
+#order{background:var(--paper-2);border-block:1.6px solid var(--ink)}
+.order-head{text-align:center;max-width:620px;margin:0 auto 2.8rem}
+.order-head .lede{margin-inline:auto}
+.form-card{
+  position:relative;max-width:780px;margin-inline:auto;background:var(--card);
+  border:1.6px solid var(--ink);border-radius:var(--r-wob1);
+  padding:2.4rem clamp(1.3rem,4vw,2.6rem) 2.6rem;transform:rotate(-.4deg);
+  box-shadow:8px 10px 0 rgba(39,33,23,.08);
+}
+.form-card .tape{top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:110px}
+.form-card.pulse{animation:ringPulse 1.5s ease}
+@keyframes ringPulse{0%,100%{box-shadow:8px 10px 0 rgba(39,33,23,.08)}35%{box-shadow:0 0 0 6px rgba(184,69,26,.35),8px 10px 0 rgba(39,33,23,.08)}}
+.slip-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.slip-head .hand{font-size:1.6rem}
+.slip-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;color:var(--ink-soft);transform:rotate(2deg);border:1px solid var(--line-strong);padding:.25em .6em;border-radius:3px}
+
+.f-legend{font-family:"Caveat",cursive;font-size:1.4rem;font-weight:600;margin:1.8rem 0 .8rem}
+.f-legend:first-of-type{margin-top:0}
+.f-legend b{color:var(--accent);font-weight:700;margin-right:.4em}
+
+.pills{display:flex;gap:.7rem;flex-wrap:wrap}
+.pill-wrap{position:relative}
+.pill-wrap input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.pill{
+  display:inline-flex;align-items:baseline;gap:.5rem;border:1.6px solid var(--line-strong);
+  border-radius:var(--r-wob2);padding:.62rem 1.15rem;font-weight:700;font-size:.9rem;
+  cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease;
+}
+.pill small{font-family:"Caveat",cursive;font-size:1rem;font-weight:600;color:var(--ink-soft)}
+.pill-wrap:hover .pill{transform:rotate(-1.2deg);border-color:var(--ink)}
+.pill-wrap input:checked + .pill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill-wrap input:checked + .pill small{color:rgba(245,239,225,.75)}
+.pill-wrap input:focus-visible + .pill{outline:2px dashed var(--accent);outline-offset:3px}
+
+.estimate{
+  display:inline-block;margin-top:1.1rem;border:1.6px dashed var(--accent);
+  border-radius:var(--r-wob3);padding:.7rem 1.2rem;background:var(--card);
+  transform:rotate(-1.5deg);
+}
+.estimate.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:rotate(-1.5deg) scale(1.07)}}
+.e-label{display:block;font-family:"Caveat",cursive;font-size:1.1rem;font-weight:600;color:var(--ink-soft)}
+.e-val{display:block;font-family:"Fraunces",serif;font-weight:650;font-size:1.6rem;color:var(--accent);line-height:1.1}
+.e-sub{display:block;font-size:.76rem;color:var(--ink-soft);margin-top:.15rem}
+
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.2rem}
+.field{display:block}
+.f-label{display:block;font-family:"Caveat",cursive;font-size:1.2rem;font-weight:600;color:var(--ink-soft);margin-bottom:.15rem}
+.field input,.field textarea{
+  width:100%;background:transparent;border:none;border-bottom:1.6px solid var(--line-strong);
+  font-family:"Karla",sans-serif;font-size:1.02rem;color:var(--ink);padding:.45rem .1rem;
+  transition:border-color .2s ease;
+}
+.field textarea{resize:vertical;min-height:96px;border:1.6px dashed var(--line-strong);border-radius:var(--r-wob3);padding:.8rem .9rem;margin-top:.3rem}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field input::placeholder,.field textarea::placeholder{font-family:"Caveat",cursive;font-size:1.15rem;color:rgba(110,99,83,.65)}
+.f-err{display:none;font-family:"Caveat",cursive;font-size:1.1rem;font-weight:600;color:var(--accent)}
+.field.err .f-err{display:block}
+.field.err input{border-color:var(--accent)}
+
+.dropzone{
+  margin-top:.4rem;border:2px dashed var(--line-strong);border-radius:var(--r-wob1);
+  padding:1.6rem 1.4rem;text-align:center;cursor:pointer;background:transparent;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.dropzone:hover{border-color:var(--accent);transform:rotate(-.4deg)}
+.dropzone.drag{border-color:var(--accent);background:rgba(184,69,26,.06)}
+.dropzone .i{margin:0 auto .5rem;color:var(--ink-soft)}
+.dropzone p{font-size:.95rem}
+.dropzone .hand{display:block;margin-top:.35rem;font-size:1.05rem}
+.previews{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.thumb{position:relative;width:66px;height:66px;border:1.6px solid var(--ink);border-radius:var(--r-wob3);overflow:visible}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.thumb button{
+  position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--paper);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;line-height:1;
+}
+.thumb button:hover{background:var(--accent)}
+
+.submit-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:2.2rem}
+.btn-big{padding:1rem 1.9rem;font-size:1rem}
+.submit-row .hand{transform:rotate(-1.5deg)}
+
+/* success panel */
+.order-done{text-align:center}
+.done-badge{
+  width:64px;height:64px;margin:0 auto 1.1rem;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--accent);color:var(--accent);border-radius:var(--r-wob3);
+  animation:bump .6s ease;transform:rotate(-4deg);
+}
+.order-done h3{font-size:1.7rem;font-weight:640}
+.order-done > p{color:var(--ink-soft);max-width:52ch;margin:.7rem auto 1.4rem}
+#orderMsg{
+  width:100%;background:var(--paper);border:1.6px dashed var(--line-strong);border-radius:var(--r-wob1);
+  font-family:"Karla",sans-serif;font-size:.95rem;color:var(--ink);text-align:left;
+  padding:1.1rem 1.2rem;resize:vertical;min-height:220px;line-height:1.65;
+}
+.done-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+.order-done .hand{display:block;margin-top:1.1rem}
+
+/* ============================ FAQ ============================ */
+.faq-list{max-width:760px;margin-inline:auto}
+.faq-list details{border-bottom:1.5px solid var(--line-strong)}
+.faq-list details:first-of-type{border-top:1.5px solid var(--line-strong)}
+.faq-list summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.1rem .3rem;cursor:pointer;font-weight:700;font-size:1.02rem;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .i{transition:transform .3s ease;color:var(--accent)}
+.faq-list details[open] summary .i{transform:rotate(45deg)}
+.faq-list details p{padding:0 .3rem 1.2rem;color:var(--ink-soft);max-width:62ch}
+
+/* ============================ FOOTER ============================ */
+footer{background:var(--ink);color:var(--paper);padding:3.4rem 0 1.6rem}
+.footer-in{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-start}
+.sig{font-family:"Caveat",cursive;font-size:2.4rem;font-weight:700;transform:rotate(-2deg);display:inline-block}
+.f-tag{color:rgba(245,239,225,.65);max-width:38ch;margin-top:.4rem;font-size:.95rem}
+.f-nav{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.f-nav a{color:var(--paper);text-decoration:none;font-weight:600;font-size:.93rem;display:inline-flex;align-items:center;gap:.4rem;text-underline-offset:4px}
+.f-nav a:hover{color:var(--tape);text-decoration:underline}
+.footer-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(245,239,225,.18);margin-top:2.4rem;padding-top:1.3rem;font-size:.82rem;color:rgba(245,239,225,.55)}
+
+/* ============================ LIGHTBOX ============================ */
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lightbox.show{opacity:1;pointer-events:auto}
+.lb-backdrop{position:absolute;inset:0;background:rgba(30,24,16,.62);backdrop-filter:blur(3px)}
+.lb-card{
+  position:relative;background:var(--card);border:1.6px solid var(--ink);border-radius:var(--r-wob1);
+  padding:1.1rem 1.1rem 1.3rem;max-width:min(760px,94vw);width:100%;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  transform:scale(.93) rotate(-.5deg);transition:transform .35s cubic-bezier(.22,.9,.3,1.15);
+}
+.lightbox.show .lb-card{transform:scale(1) rotate(0)}
+.lb-card .tape{top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.lb-close{
+  position:absolute;top:-16px;right:-14px;width:40px;height:40px;z-index:2;
+  background:var(--ink);color:var(--paper);border:none;border-radius:var(--r-wob3);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease,background .25s ease;
+}
+.lb-close:hover{transform:rotate(90deg);background:var(--accent)}
+.lb-media{display:flex;justify-content:center;background:var(--paper-2);border-radius:4px;overflow:hidden;min-height:200px}
+.lb-media img{max-height:62vh;width:auto;max-width:100%}
+.lb-media .ph{max-width:440px;margin:0 auto;aspect-ratio:4/3!important}
+.lb-caption{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;padding:1rem .3rem 0}
+.lb-caption h3{font-size:1.4rem;font-weight:640}
+.lb-caption p{color:var(--ink-soft);font-size:.88rem}
+
+/* ============================ TOAST ============================ */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:300;
+  background:var(--ink);color:var(--paper);border-radius:var(--r-wob3);
+  padding:.75rem 1.3rem;display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.92rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transition:transform .35s cubic-bezier(.22,.9,.3,1.2),opacity .3s;
+  max-width:min(92vw,480px);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast .i{color:var(--tape)}
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:4rem;padding-block:3.6rem 4.4rem}
+  .hero-art{margin-top:.6rem}
+  .art-note{left:auto;right:-1rem;top:-2.8rem}
+  .about-grid{grid-template-columns:1fr;gap:2.8rem}
+}
+@media (max-width:860px){
+  nav{
+    display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;
+    gap:0;background:var(--paper);border-bottom:1.6px solid var(--ink);padding:.6rem 1.4rem 1.2rem;
+  }
+  nav.open{display:flex}
+  nav > a{padding:.8rem .2rem;border-bottom:1.5px dashed var(--line)}
+  nav > a:last-child{border-bottom:none}
+  nav > .btn{margin-top:.9rem;justify-content:center}
+  nav > .icon-btn{display:none}
+  .menu-btn{display:inline-flex}
+}
+@media (max-width:640px){
+  .f-grid{grid-template-columns:1fr}
+  .cta-note{display:none}
+  .lb-caption{justify-content:center;text-align:center}
+  .footer-bar{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ==================== HEADER ==================== -->
+<header id="header">
+  <div class="wrap header-in">
+    <a href="#top" class="logo">
+      <svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+      Vibhor <em>Singh</em>
+    </a>
+    <nav id="nav">
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a data-ig target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram profile">
+        <svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#order" class="btn btn-ink btn-sm">Order</a>
+    </nav>
+    <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <div class="hero-copy">
+      <p class="hero-kicker h-anim" style="animation-delay:.05s">
+        <span class="pulse-dot" aria-hidden="true"></span> Commissions open
+        <span class="dot">·</span>
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <a data-ig data-handle class="handle-link" target="_blank" rel="noopener"></a>
+      </p>
+
+      <h1 class="hero-title h-anim" style="animation-delay:.15s">
+        Vibhor
+        <span class="circled" id="circledWord" title="click me">Singh<svg viewBox="0 0 300 120" aria-hidden="true"><path pathLength="1" d="M150 12 C 70 6 16 30 18 58 C 20 88 88 106 158 101 C 234 96 282 72 278 47 C 274 21 206 8 138 13 C 84 17 44 32 48 55 C 52 80 118 94 186 87"/></svg></span>
+      </h1>
+
+      <p class="hero-sub h-anim" style="animation-delay:.28s">
+        Hand-drawn <strong>graphite sketches</strong> &amp; <strong>colour pencil portraits</strong> —
+        made from your photos, one patient stroke at a time. <strong>Prices &amp; sizes negotiable.</strong>
+      </p>
+
+      <div class="hero-cta h-anim" style="animation-delay:.42s">
+        <span class="cta-note" aria-hidden="true">
+          <span class="hand">start here</span>
+          <svg width="34" height="40" viewBox="0 0 40 46" fill="none"><path pathLength="1" d="M8 3 C 28 8 36 20 33 41 M25 33 l8 9 6 -11"/></svg>
+        </span>
+        <a href="#order" class="btn btn-ink">Order a portrait
+          <svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#gallery" class="btn">Browse the gallery</a>
+      </div>
+
+      <p class="hero-meta h-anim" style="animation-delay:.55s">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <a data-ig data-handle target="_blank" rel="noopener"></a>
+        <span class="dot">·</span> replies within a day
+        <span class="dot">·</span> originals ship worldwide
+      </p>
+    </div>
+
+    <!-- your DP loads automatically from images/dp.jpg -->
+    <div class="hero-art">
+      <div class="art-note" aria-hidden="true">
+        <span class="hand">100% hand-drawn<br>by this guy</span>
+        <svg width="44" height="34" viewBox="0 0 50 38" fill="none"><path pathLength="1" d="M4 4 C 20 6 36 12 44 32 M34 26 l10 7 -3 -12"/></svg>
+      </div>
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="polaroid-photo" id="dpPhoto">
+          <!-- placeholder shown until images/dp.jpg exists -->
+          <div class="dp-ph">
+            <svg width="96" height="112" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M38 34 C40 16 78 12 84 30 C90 24 92 38 86 44"/>
+              <path d="M40 34 C34 52 36 74 46 88 C54 100 68 100 76 88 C86 74 88 52 82 34"/>
+              <path d="M50 56 q4 -4 8 0"/><path d="M70 56 q4 -4 8 0"/>
+              <path d="M62 58 q-2 12 -6 16 q4 3 8 2"/><path d="M54 82 q8 5 16 0"/>
+              <path d="M28 132 C30 112 44 104 60 104 C76 104 92 112 94 132"/>
+            </svg>
+            <span class="hand">your photo here</span>
+            <span class="ph-file">images/dp.jpg</span>
+          </div>
+        </div>
+        <figcaption>that's me — Vibhor<br><a data-ig data-handle target="_blank" rel="noopener"></a></figcaption>
+        <span class="stamp">COMMISSIONS OPEN</span>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+</div>
+
+<!-- ==================== GALLERY ==================== -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">no. 01 — the gallery</span>
+        <h2>Fresh from the <span class="u-squig">sketchbook<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 30 4 55 12 85 8 C 115 4 140 12 198 7"/></svg></span></h2>
+        <span class="hand gallery-hint">tap any piece to see it up close · more on the way</span>
+      </div>
+    </div>
+    <div class="masonry" id="masonry"><!-- pieces are built by the script --></div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="kicker">no. 02 — the artist</span>
+      <h2>A little <span class="u-squig">about me<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 30 4 55 12 85 8 C 115 4 140 12 198 7"/></svg></span></h2>
+      <p>Hi, I'm <strong>Vibhor</strong> — an artist, creator, and someone who enjoys turning ideas
+      into something meaningful. I've always been curious about learning new things, exploring
+      creativity, and challenging myself to get better at what I do.</p>
+      <p>Art is a big part of my journey. I love sketching, experimenting with different techniques,
+      and sharing what I learn along the way. What started as a simple interest has gradually grown
+      into something I genuinely want to build and pursue.</p>
+      <p>I'm still learning, making mistakes, trying new things, and figuring out where this journey
+      takes me. I believe there's always room to improve, and that's what keeps me going.</p>
+      <p>This website is a little space where I bring my work, creativity, and ideas together.
+      <strong>Welcome to my world!</strong></p>
+    </div>
+    <dl class="ledger reveal" data-d="120ms">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="ledger-title">the facts, quickly —</p>
+      <div class="ledger-row"><dt>Name</dt><dd>Vibhor Singh</dd></div>
+      <div class="ledger-row"><dt>On Instagram</dt><dd><a data-ig data-handle target="_blank" rel="noopener" style="color:var(--accent)"></a></dd></div>
+      <div class="ledger-row"><dt>Mediums</dt><dd>Graphite · Colour pencil</dd></div>
+      <div class="ledger-row"><dt>Based in</dt><dd>India <!-- EDIT ME: put your city here --></dd></div>
+      <div class="ledger-row"><dt>Prices</dt><dd><span class="hand" style="color:var(--accent)">negotiable — always</span></dd></div>
+      <div class="ledger-row"><dt>Replies within</dt><dd>a day, usually sooner</dd></div>
+      <span class="ledger-sign">Vibhor Singh</span>
+    </dl>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">no. 03 — how it works</span>
+        <h2>From your photo to your <span class="u-squig">wall<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 30 4 55 12 85 8 C 115 4 140 12 198 7"/></svg></span></h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">1</span>
+        <div><h3>Send me your photo</h3><p>Fill the order slip below with your reference photo(s) and what you have in mind — who it's for, mood, any details that matter.</p></div>
+      </div>
+      <div class="step reveal" data-d="80ms">
+        <span class="step-num">2</span>
+        <div><h3>Get a rough preview</h3><p>I block in the drawing and send you a preview before detailing. <span class="hand">you can ask for changes here — for free</span></p></div>
+      </div>
+      <div class="step reveal" data-d="140ms">
+        <span class="step-num">3</span>
+        <div><h3>I draw the details</h3><p>Once you're happy, I finish the piece layer by layer — graphite or colour pencil, your pick. <span class="hand">patience… lots of layers</span></p></div>
+      </div>
+      <div class="step reveal" data-d="200ms">
+        <span class="step-num">4</span>
+        <div><h3>Receive your portrait</h3><p>You get a high-resolution scan, and the original carefully packed and shipped if you want it. Frame it, gift it, keep it forever.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ORDER ==================== -->
+<section id="order">
+  <div class="wrap">
+    <div class="order-head reveal">
+      <span class="kicker">no. 04 — commission slip</span>
+      <h2>Order your <span class="u-squig">portrait<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 30 4 55 12 85 8 C 115 4 140 12 198 7"/></svg></span></h2>
+      <p class="lede">Fill this little slip like a paper form — it lands straight in my inbox. I reply within a day with a final quote and a timeline. No payment until you approve the preview.</p>
+    </div>
+
+    <div class="form-card reveal" id="formCard">
+      <span class="tape" aria-hidden="true"></span>
+
+      <!-- THE FORM (submits to your email via Formspree) -->
+      <form id="orderForm" novalidate>
+        <div class="slip-head">
+          <span class="hand">commission slip</span>
+          <span class="slip-no">slip no. <span id="slipNo"></span></span>
+        </div>
+
+        <p class="f-legend"><b>01</b> what would you like?</p>
+        <div class="pills" id="typePills"></div>
+        <span class="hand" style="display:block;margin-top:.6rem;font-size:1.05rem">everything below is negotiable — these are starting prices</span>
+
+        <p class="f-legend"><b>02</b> pick a size <span class="hand" style="font-size:1.05rem">— need something else? pick "Other" and tell me</span></p>
+        <div class="pills" id="sizePills"></div>
+        <div class="estimate" id="estimate" aria-live="polite">
+          <span class="e-label">estimated price</span>
+          <strong class="e-val" id="estVal"></strong>
+          <span class="e-sub" id="estSub"></span>
+        </div>
+
+        <p class="f-legend"><b>03</b> your details</p>
+        <div class="f-grid">
+          <label class="field" id="wName">
+            <span class="f-label">your name</span>
+            <input type="text" id="fName" placeholder="e.g. Riya Sharma" autocomplete="name">
+            <span class="f-err">needed — so I know who I'm drawing for</span>
+          </label>
+          <label class="field" id="wHandle">
+            <span class="f-label">your instagram handle</span>
+            <input type="text" id="fHandle" placeholder="e.g. @riya.draws" autocomplete="off">
+            <span class="f-err">needed — this is where I'll reply</span>
+          </label>
+          <label class="field" style="grid-column:1/-1">
+            <span class="f-label">phone or email <span style="color:var(--ink-soft)">(optional)</span></span>
+            <input type="text" id="fContact" placeholder="only if you'd rather chat here" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="f-legend"><b>04</b> reference photos</p>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add reference photos">
+          <svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p><strong>Drop your reference photos here</strong> — or click to browse</p>
+          <span class="hand">up to 4 · they go straight to my inbox with your order</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <div class="previews" id="previews"></div>
+
+        <p class="f-legend"><b>05</b> tell me about it</p>
+        <label class="field">
+          <span class="f-label" style="position:absolute;left:-9999px">about the portrait</span>
+          <textarea id="fNotes" placeholder="e.g. a sketch of my mother from her wedding photo — soft shading, simple background"></textarea>
+        </label>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-ink btn-big" id="submitBtn">Send my order request
+            <svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+          <span class="hand">no payment now — you pay only after you approve the preview</span>
+        </div>
+      </form>
+
+      <!-- SHOWN AFTER THE SLIP IS SENT -->
+      <div class="order-done hide" id="orderDone">
+        <div class="done-badge">
+          <svg class="i" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 id="doneTitle">Order sent!</h3>
+        <p id="doneText"></p>
+        <textarea id="orderMsg" readonly></textarea>
+        <div class="done-actions">
+          <button class="btn btn-ink" id="copyMsg">
+            <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy the message
+          </button>
+          <a class="btn" data-ig-dm target="_blank" rel="noopener">
+            <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Also ping me on Instagram
+          </a>
+        </div>
+        <button class="linkish" id="editOrder">go back and edit the slip</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div>
+        <span class="kicker">no. 05 — quick answers</span>
+        <h2>Before you <span class="u-squig">ask<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 30 4 55 12 85 8 C 115 4 140 12 198 7"/></svg></span></h2>
+      </div>
+    </div>
+    <div class="faq-list reveal">
+      <!-- EDIT ME: change these answers to match how you work -->
+      <details>
+        <summary>Are prices and sizes negotiable?
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p>Always. The listed prices are starting points — tell me your idea and your budget in the DM and we'll work something out. A4 sketches start at ₹800 (one face), A3 at ₹1300.</p>
+      </details>
+      <details>
+        <summary>How long does a portrait take?
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p>Usually 5–10 days depending on size and detail. I'll confirm a delivery date before any payment — and I only take a few commissions a month so yours never gets rushed.</p>
+      </details>
+      <details>
+        <summary>What if I don't like the preview?
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p>That's exactly what the rough preview is for. You can ask for changes at that stage, and I only continue once you say you're happy. Nothing is final until you approve it.</p>
+      </details>
+      <details>
+        <summary>Do you ship the original drawing?
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p>Yes — originals are carefully packed and shipped, and you always get a high-resolution scan for free, even if you only want the digital version.</p>
+      </details>
+      <details>
+        <summary>How do I pay?
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p>Only after you approve the rough preview — UPI and bank transfer both work. We'll sort out the details in the DM.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <span class="sig">Vibhor Singh</span>
+      <p class="f-tag">Graphite &amp; colour pencil portraits — drawn by hand, made to keep.</p>
+    </div>
+    <nav class="f-nav">
+      <a href="#gallery">Gallery</a>
+      <a href="#order">Order</a>
+      <a data-ig target="_blank" rel="noopener">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span data-handle></span>
+      </a>
+    </nav>
+  </div>
+  <div class="wrap footer-bar">
+    <p>© <span id="year"></span> Vibhor Singh · <span data-handle></span></p>
+    <p>hand-drawn art · hand-coded site</p>
+  </div>
+</footer>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+  <figure class="lb-card">
+    <span class="tape" aria-hidden="true"></span>
+    <button class="lb-close" id="lbClose" aria-label="Close preview">
+      <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <figcaption class="lb-caption">
+      <div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbMeta"></p>
+      </div>
+      <button class="btn btn-ink btn-sm" id="lbOrder">I want something like this
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+  <span></span>
+</div>
+
+<script>
+/* ============================================================
+   ==================== EDIT ME — SETTINGS ====================
+============================================================ */
+const CONFIG = {
+  handle   : "vibhor_creats",                       // your Instagram handle (no @)
+  formspree : "https://formspree.io/f/xwlojazv",    // your Formspree endpoint
+  maxFiles : 4
+};
+const IG_URL = "https://instagram.com/" + CONFIG.handle;
+const IG_DM  = "https://ig.me/m/" + CONFIG.handle;
+
+/* ---------- YOUR ARTWORKS (sketch gallery) ----------
+   Save photos in the  images/  folder with these exact names. */
+const ARTWORKS = [
+  { file:"images/sketch-1.jpg", title:"Michael Jackson", meta:"graphite on paper · portrait study", ratio:"69/100" },
+  { file:"images/sketch-2.jpg", title:"Shiva & Parvati", meta:"graphite on paper · two faces",      ratio:"72/100" },
+  { file:"images/sketch-3.jpg", title:"Virat Kohli",     meta:"graphite on paper · portrait study", ratio:"69/100" },
+];
+
+/* ---------- "COMING SOON" CARDS ---------- */
+const COMING_SOON = [
+  { title:"Next sketch — coming soon", meta:"on the easel right now" },
+  { title:"Next sketch — coming soon", meta:"layers going down, slowly" },
+  { title:"Next sketch — coming soon", meta:"pencils being sharpened" },
+];
+
+/* ---------- ORDER OPTIONS (all negotiable) ---------- */
+const TYPES = [
+  { id:"g1", label:"Graphite sketch",          small:"one face · from ₹800",  price:800  },
+  { id:"g2", label:"Graphite sketch",          small:"two faces · from ₹1200",price:1200 },
+  { id:"cp", label:"Colour pencil portrait",   small:"from ₹1500",           price:1500 },
+];
+const SIZES = [
+  { id:"a4",    label:"A4",    small:"210 × 297 mm", mult:1   },
+  { id:"a3",    label:"A3",    small:"297 × 420 mm", mult:1.6 },
+  { id:"other", label:"Other", small:"tell me below", mult:null },
+];
+
+const $ = id => document.getElementById(id);
+const PENCIL_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+
+/* ---------- fill handle + ig links ---------- */
+document.querySelectorAll("[data-handle]").forEach(el => el.textContent = "@" + CONFIG.handle);
+document.querySelectorAll("[data-ig]").forEach(a => a.href = IG_URL);
+document.querySelectorAll("[data-ig-dm]").forEach(a => a.href = IG_DM);
+ $("year").textContent = new Date().getFullYear();
+ $("slipNo").textContent = "VS-" + String(Date.now()).slice(-5);
+
+/* ---------- marquee ---------- */
+(() => {
+  const words = ["graphite sketches","commissions open","order from your photos",
+                 "100% hand-drawn","originals ship worldwide","DM @" + CONFIG.handle];
+  const group = () => {
+    const g = document.createElement("div");
+    g.className = "m-group";
+    words.forEach(w => g.insertAdjacentHTML("beforeend",
+      `<span>${w}</span>${PENCIL_SVG.replace("<svg",'<svg class="i" width="14" height="34" style="width:14px;height:14px"')}`));
+    return g;
+  };
+  const track = $("marqueeTrack");
+  track.append(group(), group());
+})();
+
+/* ---------- gallery ---------- */
+function buildGallery(){
+  const m = $("masonry");
+
+  ARTWORKS.forEach((a, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "piece";
+    fig.style.setProperty("--tilt", (Math.random()*3 - 1.5).toFixed(2) + "deg");
+    fig.dataset.d = (i % 3) * 70 + "ms";
+    fig.innerHTML = `
+      <span class="tape" aria-hidden="true"></span>
+      <div class="piece-media" style="--ar:${a.ratio}">
+        <div class="ph">${PENCIL_SVG}<span class="ph-t">sketch photo goes here</span><span class="ph-file">${a.file}</span></div>
+      </div>
+      <figcaption><h3>${a.title}</h3><p>${a.meta}</p></figcaption>`;
+    const tag = document.createElement("span");
+    tag.className = "stamp-tag"; tag.textContent = "graphite";
+    fig.querySelector(".piece-media").appendChild(tag);
+
+    // swap placeholder for the real image once it loads
+    const img = new Image();
+    img.loading = "eager"; img.alt = a.title;
+    img.onload = () => {
+      const media = fig.querySelector(".piece-media");
+      media.prepend(img);
+      media.querySelector(".ph")?.remove();
+    };
+    img.src = a.file;
+
+    fig.addEventListener("click", () => openLightbox(a));
+    m.appendChild(fig);
+  });
+
+  COMING_SOON.forEach((c, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "piece soon";
+    fig.style.setProperty("--tilt", (Math.random()*3 - 1.5).toFixed(2) + "deg");
+    fig.dataset.d = ((ARTWORKS.length + i) % 3) * 70 + "ms";
+    fig.innerHTML = `
+      <span class="tape" aria-hidden="true"></span>
+      <div class="piece-media" style="--ar:4/5">
+        <span class="stamp-tag">coming soon</span>
+        <div class="ph">${PENCIL_SVG}<span class="ph-t">fresh work in progress</span><span class="ph-file">back with the finished piece soon</span></div>
+      </div>
+      <figcaption><h3>${c.title}</h3><p>${c.meta}</p></figcaption>`;
+    m.appendChild(fig);
+  });
+}
+buildGallery();
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.style.transitionDelay = el.dataset.d || "";
+    el.classList.add("in");
+    setTimeout(() => el.style.transitionDelay = "", 1000);
+    io.unobserve(el);
+  });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal, .piece").forEach(el => io.observe(el));
+
+/* ---------- header + menu ---------- */
+addEventListener("scroll", () => $("header").classList.toggle("scrolled", scrollY > 10), { passive:true });
+const nav = $("nav"), menuBtn = $("menuBtn");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+/* ---------- circled name: redraw on click ---------- */
+ $("circledWord").addEventListener("click", () => {
+  const p = document.querySelector(".circled path");
+  p.style.animation = "none";
+  requestAnimationFrame(() => requestAnimationFrame(() => p.style.animation = ""));
+});
+
+/* ---------- your DP (loads from images/dp.jpg) ---------- */
+(() => {
+  const box = $("dpPhoto");
+  const img = new Image();
+  img.alt = "Vibhor Singh";
+  img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+  img.src = "images/dp.jpg";
+})();
+
+/* ---------- lightbox ---------- */
+const lightbox = $("lightbox");
+function openLightbox(a){
+  const media = $("lbMedia");
+  media.innerHTML = "";
+  const img = new Image();
+  img.alt = a.title;
+  img.onerror = () => {
+    media.innerHTML = `<div class="ph"><span class="ph-t">photo not added yet</span><span class="ph-file">${a.file}</span></div>`;
+  };
+  img.src = a.file;
+  media.appendChild(img);
+  $("lbTitle").textContent = a.title;
+  $("lbMeta").textContent = a.meta;
+  lightbox.classList.add("show");
+  document.body.style.overflow = "hidden";
+  $("lbClose").focus();
+}
+function closeLB(){
+  lightbox.classList.remove("show");
+  document.body.style.overflow = "";
+}
+ $("lbClose").addEventListener("click", closeLB);
+ $("lbBackdrop").addEventListener("click", closeLB);
+addEventListener("keydown", e => { if (e.key === "Escape") { closeLB(); nav.classList.remove("open"); } });
+ $("lbOrder").addEventListener("click", () => {
+  closeLB();
+  $("order").scrollIntoView({ behavior:"smooth" });
+  setTimeout(pulseForm, 650);
+});
+function pulseForm(){
+  const fc = $("formCard");
+  fc.classList.remove("pulse"); void fc.offsetWidth; fc.classList.add("pulse");
+}
+
+/* ---------- order pills + estimate ---------- */
+function pillRow(list, name, el){
+  el.innerHTML = list.map((x, i) => `
+    <label class="pill-wrap">
+      <input type="radio" name="${name}" value="${x.id}" ${i === 0 ? "checked" : ""}>
+      <span class="pill">${x.label}${x.small ? ` <small>${x.small}</small>` : ""}</span>
+    </label>`).join("");
+}
+pillRow(TYPES, "type", $("typePills"));
+pillRow(SIZES, "size", $("sizePills"));
+
+const currentPick = (list, name) => {
+  const r = document.querySelector(`input[name="${name}"]:checked`);
+  return list.find(x => x.id === (r && r.value));
+};
+function updateEstimate(bump){
+  const t = currentPick(TYPES, "type"), s = currentPick(SIZES, "size");
+  if (!t || !s || s.mult == null) {
+    $("estVal").textContent = "custom";
+    $("estSub").textContent = "tell me your idea — we'll fix a price together";
+  } else {
+    const p = Math.round(t.price * s.mult / 50) * 50;
+    $("estVal").textContent = "₹ " + p.toLocaleString("en-IN");
+    $("estSub").textContent = "starting price · everything negotiable";
+  }
+  if (bump) {
+    const est = $("estimate");
+    est.classList.remove("bump"); void est.offsetWidth; est.classList.add("bump");
+  }
+}
+ $("typePills").addEventListener("change", () => updateEstimate(true));
+ $("sizePills").addEventListener("change", () => updateEstimate(true));
+updateEstimate(false);
+
+/* ---------- reference photo dropzone ---------- */
+let files = [];
+const dz = $("dropzone"), fi = $("fileInput"), pv = $("previews");
+dz.addEventListener("click", () => fi.click());
+dz.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
+["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+dz.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+fi.addEventListener("change", () => { addFiles(fi.files); fi.value = ""; });
+
+function addFiles(list){
+  [...list].filter(f => f.type.startsWith("image/")).forEach(f => {
+    if (files.length >= CONFIG.maxFiles) { toast("that's the limit — 4 photos max"); return; }
+    files.push(f);
+  });
+  renderPreviews();
+}
+function renderPreviews(){
+  pv.innerHTML = "";
+  files.forEach((f, i) => {
+    const d = document.createElement("div"); d.className = "thumb";
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(f); img.alt = "reference photo";
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Remove photo");
+    b.addEventListener("click", () => { files.splice(i, 1); renderPreviews(); });
+    d.append(img, b); pv.appendChild(d);
+  });
+}
+
+/* shrink photos a bit so Formspree never chokes on big uploads */
+function compress(f){
+  return new Promise(res => {
+    const url = URL.createObjectURL(f);
+    const im = new Image();
+    im.onload = () => {
+      const max = 1600;
+      const s = Math.min(1, max / Math.max(im.width, im.height));
+      const w = Math.round(im.width * s), h = Math.round(im.height * s);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(im, 0, 0, w, h);
+      c.toBlob(b => res(b || f), "image/jpeg", .85);
+      URL.revokeObjectURL(url);
+    };
+    im.onerror = () => res(f);
+    im.src = url;
+  });
+}
+
+/* ---------- submit ---------- */
+ $("orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("fName").value.trim();
+  const handle = $("fHandle").value.trim();
+  const handleOk = handle.replace(/^@/, "").length > 1;
+  $("wName").classList.toggle("err", !name);
+  $("wHandle").classList.toggle("err", !handleOk);
+  if (!name || !handleOk) { toast("name + Instagram handle needed first"); return; }
+
+  const btn = $("submitBtn"), orig = btn.innerHTML;
+  btn.disabled = true; btn.textContent = "Sending…";
+
+  const t = currentPick(TYPES, "type"), s = currentPick(SIZES, "size");
+  const contact = $("fContact").value.trim();
+  const notes = $("fNotes").value.trim();
+  const estimateTxt = $("estVal").textContent + " (" + $("estSub").textContent + ")";
+
+  const fd = new FormData();
+  fd.append("name", name);
+  fd.append("instagram", "@" + handle.replace(/^@/, ""));
+  if (contact) fd.append("contact", contact);
+  fd.append("type", t ? `${t.label} — ${t.small}` : "—");
+  fd.append("size", s ? s.label : "—");
+  fd.append("estimate", estimateTxt);
+  if (notes) fd.append("notes", notes);
+
+  const names = files.map(f => f.name);
+  const blobs = await Promise.all(files.map(compress));
+  blobs.forEach((b, i) => fd.append("reference_" + (i + 1), b, (names[i] || "ref.jpg").replace(/\.[^.]+$/, ".jpg")));
+
+  let sent = false;
+  try {
+    const r = await fetch(CONFIG.formspree, { method:"POST", body:fd, headers:{ Accept:"application/json" } });
+    sent = r.ok;
+  } catch (_) { sent = false; }
+
+  $("orderMsg").value =
+    `Hi Vibhor! I'd like to order a portrait.\n\n` +
+    `• Name: ${name}\n` +
+    `• Instagram: @${handle.replace(/^@/, "")}\n` +
+    (contact ? `• Contact: ${contact}\n` : "") +
+    `• Type: ${t ? t.label + " — " + t.small : "—"}\n` +
+    `• Size: ${s ? s.label : "—"}\n` +
+    `• Estimate: ${estimateTxt}\n` +
+    (notes ? `• About: ${notes}\n` : "") +
+    (files.length ? `• Reference photos: ${files.length} attached\n` : "") +
+    `\nSent from the order slip on the website ✏️`;
+
+  $("doneTitle").textContent = sent ? "Order sent!" : "Almost there —";
+  $("doneText").textContent = sent
+    ? "It just landed in my inbox — I'll reply within a day with a final quote and timeline. Want it faster? Copy the message below and DM it to me."
+    : "The slip couldn't send just now (internet being moody?). Copy the message below and DM it to me on Instagram instead — I'll take it from there.";
+
+  $("orderForm").classList.add("hide");
+  $("orderDone").classList.remove("hide");
+  $("orderDone").scrollIntoView({ behavior:"smooth", block:"center" });
+  btn.disabled = false; btn.innerHTML = orig;
+  toast(sent ? "sent — talk soon!" : "copy the message & DM it to me");
+});
+
+ $("copyMsg").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("orderMsg").value);
+    toast("message copied — paste it in my DMs");
+  } catch (_) {
+    $("orderMsg").select(); document.execCommand && document.execCommand("copy");
+    toast("copied!");
+  }
+});
+ $("editOrder").addEventListener("click", () => {
+  $("orderDone").classList.add("hide");
+  $("orderForm").classList.remove("hide");
+  $("formCard").scrollIntoView({ behavior:"smooth", block:"center" });
+});
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $("toast");
+  t.querySelector("span").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+</script>
+</body>
+</html>
